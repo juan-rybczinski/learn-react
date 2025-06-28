@@ -1,8 +1,8 @@
-import {CourseItem} from "./CourseItem.jsx";
+import CourseItem from "./CourseItem.jsx";
 
-export const CourseListCard = () => {
+export default function CourseListCard() {
     return (
-        <div className="card">
+        <div className="card" style={{background: "black", color: "white"}}>
             <div className="card__header">강의 목록</div>
             <div className="card__body">
                 <div className="courses">
