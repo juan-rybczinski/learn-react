@@ -1,17 +1,9 @@
 function HeartIconBtn({isFavorite = false}) {
-    if (isFavorite) {
-        return (
-            <button className="btn">
-                <img className="icon-heart" src="/img/heart-fill-icon.svg"/>
-            </button>
-        );
-    } else {
-        return (
-            <button className="btn">
-                <img className="icon-heart" src="/img/heart-icon.svg"/>
-            </button>
-        );
-    }
+    return (
+        <button className="btn">
+            <img className="icon-heart" src={isFavorite ? "/img/heart-fill-icon.svg" : "/img/heart-icon.svg"}/>
+        </button>
+    );
 }
 
 export default function CourseItem({title, description, thumbnail, isFavorite}) {
