@@ -6,7 +6,15 @@ function HeartIconBtn({isFavorite = false}) {
     );
 }
 
-export default function CourseItem({title, description, thumbnail, isFavorite}) {
+function LinkIconBtn({link}) {
+    return (
+        <a className="btn" href={link} target="_blank" rel="noreferrer">
+            <img className="icon-heart" src="/img/link-icon.svg"/>
+        </a>
+    )
+}
+
+export default function CourseItem({title, description, thumbnail, isFavorite, link}) {
     const isEmpty = false;
 
     if (isEmpty) {
@@ -24,6 +32,7 @@ export default function CourseItem({title, description, thumbnail, isFavorite}) 
             </div>
             <div className="course__icons">
                 <HeartIconBtn isFavorite={isFavorite}/>
+                {link && <LinkIconBtn link={link}/>}
             </div>
         </article>
     );
