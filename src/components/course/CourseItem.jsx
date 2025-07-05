@@ -1,6 +1,6 @@
-function HeartIconBtn({isFavorite = false}) {
+function HeartIconBtn({isFavorite = false, onClick}) {
     return (
-        <button className="btn">
+        <button className="btn" onClick={(e) => onClick(e)}>
             <img className="icon-heart" src={isFavorite ? "/img/heart-fill-icon.svg" : "/img/heart-icon.svg"}/>
         </button>
     );
@@ -23,6 +23,11 @@ export default function CourseItem({title, description, thumbnail, isFavorite, l
         )
     }
 
+    function handleFavorite(e) {
+        console.log(e);
+        alert(isFavorite ? '좋아요!' : '모르겠어요');
+    }
+
     return (
         <article className="course">
             <img className="course__img" src={thumbnail} alt="강의 이미지"/>
@@ -31,7 +36,7 @@ export default function CourseItem({title, description, thumbnail, isFavorite, l
                 <div className="course__description">{description}</div>
             </div>
             <div className="course__icons">
-                <HeartIconBtn isFavorite={isFavorite}/>
+                <HeartIconBtn isFavorite={isFavorite} onClick={handleFavorite}/>
                 {link && <LinkIconBtn link={link}/>}
             </div>
         </article>
