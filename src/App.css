@@ -49,7 +49,6 @@ main {
 .course {
     display: flex;
     align-items: center;
-    gap: 1rem;
 }
 
 .course__img {
@@ -96,4 +95,11 @@ main {
 .icon-heart {
     width: 20px;
     color: red;
+}
+
+.divider {
+    border: none; /* 기본 테두리 제거 */
+    height: 1px; /* 선의 높이 */
+    background-color: #e2e2e2; /* 선의 색상 */
+    margin: 16px 0; /* 위아래 여백 설정 */
 }
