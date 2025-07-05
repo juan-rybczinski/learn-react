@@ -1,5 +1,13 @@
-export const Counter = () => {
+import {useState} from "react";
+
+export const Counter = ({onTotal}) => {
+    const [counter, setCounter] = useState(0);
+    const handleCounter = () => {
+        setCounter(counter + 1);
+        onTotal();
+    }
+
     return (
-        <button>Counter</button>
+        <button onClick={handleCounter}>Counter: {counter}</button>
     )
 }
