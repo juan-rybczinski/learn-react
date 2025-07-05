@@ -24,12 +24,16 @@ export default function CourseItem({title, description, thumbnail, isFavorite, l
     }
 
     function handleFavorite(e) {
-        console.log(e);
+        e.stopPropagation();
         alert(isFavorite ? '좋아요!' : '모르겠어요');
     }
 
+    function handleItemClick() {
+        link && open(link, '_blank');
+    }
+
     return (
-        <article className="course">
+        <article className="course" onClick={handleItemClick}>
             <img className="course__img" src={thumbnail} alt="강의 이미지"/>
             <div className="course__body">
                 <div className="course__title">{title}</div>

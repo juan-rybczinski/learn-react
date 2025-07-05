@@ -1,5 +1,6 @@
 import './App.css'
 import CourseListCard from "./components/course/CourseListCard.jsx";
+import CourseForm from "./components/course/CourseForm.jsx";
 
 function App() {
     const items = [
@@ -33,8 +34,9 @@ function App() {
     return (
         <>
             <main style={{flexDirection: 'column', gap: '1rem'}}>
+                <CourseForm/>
                 <CourseListCard title='강의 목록' items={items}/>
-                <CourseListCard title='관심 강의' items={favorites}/>
+                {/*<CourseListCard title='관심 강의' items={favorites}/>*/}
             </main>
         </>
     )
