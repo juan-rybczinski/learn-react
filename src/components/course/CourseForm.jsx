@@ -1,8 +1,8 @@
 import Card from "../Card.jsx";
-import {useState} from "react";
+import {useImmer} from "use-immer";
 
 export default function CourseForm() {
-    const [form, setForm] = useState({
+    const [form, updateForm] = useImmer({
         title: '리액트 강의',
         description: '리액트 기초부터 실전까지!'
     });
@@ -12,9 +12,8 @@ export default function CourseForm() {
     }
 
     const handleChange = (e) => {
-        setForm({
-            ...form,
-            [e.target.name]: e.target.value,
+        updateForm(draft => {
+            draft[e.target.name] = e.target.value
         });
     }
 
