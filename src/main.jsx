@@ -1,10 +1,10 @@
 import {StrictMode} from 'react'
 import {createRoot} from 'react-dom/client'
 import './index.css'
-import AppCourse from "./AppCourse.jsx";
+import AppTodo from "./AppTodo.jsx";
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-        <AppCourse/>
+        <AppTodo/>
     </StrictMode>,
 )
